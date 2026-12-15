@@ -175,7 +175,10 @@ document.addEventListener('DOMContentLoaded', () => {
     contactStatus.textContent = '送信しています。しばらくお待ちください。';
     const reference = 'IR-' + crypto.randomUUID().slice(0,8).toUpperCase();
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    const progressTimer = setTimeout(() => {
+      contactStatus.textContent = '送信に時間がかかっています。このまま画面を閉じずにお待ちください。';
+    }, 15000);
+    const timeout = setTimeout(() => controller.abort(), 120000);
     try {
       const response = await fetch('https://formsubmit.co/ajax/bb38c7edfd2f666e99dc5fc3deac4e98', {
         method: 'POST',
@@ -206,11 +209,10 @@ document.addEventListener('DOMContentLoaded', () => {
       contactForm.reset();
       successPanel.focus({preventScroll:true});
       successPanel.scrollIntoView({behavior: reducedMotion.matches ? 'instant' : 'smooth',block:'center'});
-    } catch (error) {
-      contactError(error.name === 'AbortError'
-        ? '送信結果を確認できませんでした。入力内容は残っています。時間をおいて再度お試しください。'
-        : '送信できませんでした。入力内容は残っています。通信環境を確認して、再度お試しください。');
+    } catch {
+      contactError(`送信結果を確認できませんでした。すでに届いている可能性があります。重複を避けるため、すぐに再送せず、照会番号をお控えください。照会番号：${reference}`);
     } finally {
+      clearTimeout(progressTimer);
       clearTimeout(timeout);
       submitting = false;
       submitButton.disabled = false;
