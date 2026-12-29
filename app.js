@@ -117,8 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.querySelector('#contact-band').hidden = view === 'contact' || view === 'privacy';
     closeMenu();
-    const names = {top:'',about:'会社概要',services:'事業内容',news:'お知らせ',careers:'採用情報',contact:'お問い合わせ',privacy:'プライバシーポリシー'};
-    document.title = names[view] ? `${names[view]} | 摂取資源株式会社` : '摂取資源株式会社 | Intaking Resources Inc.';
+    const names = {top:'',about:'事業概要',services:'事業内容',news:'お知らせ',careers:'採用情報',contact:'お問い合わせ',privacy:'プライバシーポリシー'};
+    document.title = names[view] ? `${names[view]} | 摂取資源` : '摂取資源 | Intaking Resources';
     if (moveFocus) {
       const heading = (view === 'services' && sub ? businessTarget(sub)?.querySelector('h2,h3') : null) || document.querySelector(`#view-${view} h1`);
       heading?.setAttribute('tabindex','-1'); heading?.focus({preventScroll:true});
@@ -188,13 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
           name: String(values.name).trim(),
           email: String(values.email).trim(),
           '会社・団体名': String(values.organization || '').trim(),
-          '宛先': '摂取資源株式会社 岡本直樹',
+          '宛先': '摂取資源 岡本直樹',
           'ご相談項目': values.category,
           '件名': String(values.subject).trim(),
           message: String(values.message).trim(),
           '受付番号': reference,
           '個人情報の取り扱い': values.consent,
-          _subject: '【摂取資源株式会社】' + String(values.subject).trim(),
+          _subject: '【摂取資源】' + String(values.subject).trim(),
           _template: 'table',
           _honey: values._honey || ''
         })
