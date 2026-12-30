@@ -6,6 +6,11 @@
       "firebase.json",
       ".firebaserc",
       "**/.*",
+      "**/.*/**",
+      "**/.git/**",
+      "**/.github/**",
+      "**/.firebase/**",
+      "**/.env*",
       "**/node_modules/**",
       "**/*.md"
     ],

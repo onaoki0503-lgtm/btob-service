@@ -3,6 +3,10 @@
 > **最終更新日**: 2026-12-29
 > **更新者**: AI (Codex / Sol)
 
+## 本番公開手順
+
+Gitの作業ディレクトリから直接公開せず、git archive HEAD を空の一時フォルダに展開する。Firebase CLIで配信対象を確認し、公開用29点だけであることを検証してから sesshu-shigen に配信する。隠しディレクトリの配下も firebase.json で除外する。
+
 ## 第27版・設立準備中の表示（未公開）
 
 静的な事業紹介サイトのためGitHub btob-service と Firebase Hosting sesshu-shigen を継続。設立登記完了まで「摂取資源」「Intaking Resources」を使用し、運営者は岡本直樹と明記する。
