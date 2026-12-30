@@ -2,8 +2,10 @@
   "hosting": {
     "site": "sesshu-shigen",
     "public": ".",
+    "predeploy": "node check-hosting.cjs",
     "ignore": [
       "firebase.json",
+      "check-hosting.cjs",
       ".firebaserc",
       "**/.*",
       "**/.*/**",
